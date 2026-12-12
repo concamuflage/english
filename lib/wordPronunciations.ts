@@ -91,7 +91,8 @@ export const wordPronunciations: Readonly<Record<string, string>> = {
   "caption": "/ ˈkæpʃən /",
   "captious": "/ ˈkæp ʃəs /",
   "carousal": "/ kəˈraʊ zəl /",
-  "carousel": "/ ˈkɛrəˌsɛl /",
+  // Final stress also occurs, e.g. care-uh-SELL, as recorded by Cambridge.
+  "carousel": "/ ˈkɛrəˌsɛl /; / ˌkɛrəˈsɛl /",
   "cash": "/ ˈkæʃ /",
   "celebrity": "/ səˈlɛbrɪti /",
   "celerity": "/ səˈlɛrəti /",

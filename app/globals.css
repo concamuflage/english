@@ -590,6 +590,198 @@ a {
   font-size: 1.1em;
 }
 
+/* Wrap topic tags below an exercise title, e.g. marginal distribution on a phone. */
+.exercise-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+}
+
+.exercise-tags a {
+  display: block;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: var(--accent-deep);
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+
+.exercise-tags a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.exercise-tags a:focus-visible {
+  outline: 2px solid var(--accent-deep);
+  outline-offset: 3px;
+}
+
+/* Separate topic groups and their entries, e.g. Blogs above Exercises on conditional entropy. */
+.topic-content > section {
+  margin-top: 36px;
+  scroll-margin-top: calc(var(--site-header-height) + 24px);
+}
+
+.topic-content h2 {
+  color: var(--accent-deep);
+  font-size: 1.5rem;
+}
+
+.topic-content .calculus-resource-card + .calculus-resource-card {
+  margin-top: 16px;
+}
+
+.topic-content .calculus-resource-card > a {
+  min-height: 0;
+  gap: 20px;
+}
+
+.topic-content .calculus-resource-card h3 {
+  margin: 0;
+}
+
+/* Follow the PDF's spacious reading column and centered, unboxed calculations. */
+.conditional-entropy-article {
+  max-width: 850px;
+  container-type: inline-size;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.conditional-entropy-article > p,
+.conditional-entropy-article > ul {
+  margin: 20px 0;
+}
+
+.conditional-entropy-article > p.calculus-math {
+  margin: 32px 0;
+  text-align: center;
+}
+
+.conditional-entropy-article h2,
+.conditional-entropy-article h3 {
+  color: var(--accent-deep);
+}
+
+.conditional-entropy-article h2 {
+  margin: 44px 0 20px;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.entropy-equation {
+  display: grid;
+  grid-template-columns: max-content minmax(0, auto);
+  gap: 0.4em;
+  width: fit-content;
+  max-width: 100%;
+  margin: 32px auto;
+  align-items: baseline;
+  text-align: left;
+}
+
+.entropy-equation p {
+  margin: 0;
+  line-height: 1.9;
+}
+
+/* Move the left side above the calculation when the reading column is narrow. */
+@container (max-width: 640px) {
+  .entropy-equation {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 1em;
+  }
+}
+
+.entropy-sum {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  line-height: 1.1;
+}
+
+.entropy-sum sub {
+  position: static;
+  font-size: 0.65em;
+}
+
+.entropy-probabilities {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  margin: 24px 0;
+}
+
+.entropy-probabilities caption {
+  text-align: left;
+  padding-bottom: 12px;
+}
+
+/* Emphasize the distribution type, e.g. "Conditional distribution" in a coin table caption. */
+.entropy-caption-highlight {
+  background: var(--line);
+  color: var(--accent-deep);
+  font-weight: 700;
+  padding: 0 0.15em;
+}
+
+.entropy-probabilities th,
+.entropy-probabilities td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--accent);
+}
+
+.entropy-probabilities td,
+.entropy-probabilities thead th:not(:first-child) {
+  text-align: right;
+}
+
+.entropy-flow {
+  margin: 32px 0;
+}
+
+/* Scale the uploaded 1174 × 878 diagram proportionally, e.g. to a phone's content width. */
+.entropy-flow img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Keep vocabulary entries readable, e.g. the lurch definition and sentence share an 800px measure. */
+.video-word-entry {
+  max-width: 800px;
+}
+
+.video-word-entry h2 {
+  color: var(--accent-deep);
+}
+
+/* Keep derivatives legible on two lines, e.g. ∂y above ∂t with a fraction bar. */
+.chain-rule-fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  vertical-align: middle;
+  margin: 0.15em 0.18em;
+  text-align: center;
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.chain-rule-fraction > span {
+  padding: 0.05em 0.15em;
+}
+
+.chain-rule-fraction > span:first-child {
+  border-bottom: 1px solid currentColor;
+}
+
 .calculus-answer-list {
   border: 0;
   margin: 24px 0;
@@ -1400,6 +1592,11 @@ h3 {
   color: var(--muted);
   line-height: 1.6;
   margin: 12px 0 0;
+}
+
+/* Give solution headings twice the 12px paragraph spacing, e.g. before "Why does H(Y) take an extra step?". */
+.section-content > .practice-note > h2 {
+  margin-top: 24px;
 }
 
 .practice-note-table {

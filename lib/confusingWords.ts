@@ -775,6 +775,8 @@ const confusingWordPairRows: (ConfusingWordPairRow | ConfusingWordGroupRow)[] = 
 ];
 
 const confusingWordPairNotes: Record<string, ConfusingWordNote> = {
+  "coma-comma":
+    "Memory aid: a comma is used to separate one sentence into TWO parts, so comma has TWO m’s. For example, in “After lunch, we went for a walk,” the comma separates “After lunch” from “we went for a walk.”",
   "acerbic-ascetic": {
     table: {
       columns: ["Word", "Think of", "Meaning"],
@@ -830,6 +832,13 @@ const confusingWordPairNotes: Record<string, ConfusingWordNote> = {
 };
 
 const confusingWordPairNoteImages: Record<string, ConfusingWordPair["noteImage"]> = {
+  "concave-convex": {
+    src: "/images/concave-mnemonic.png",
+    alt: "A blue lens with its left curved edge highlighted in red, beside the word concave with the second c highlighted in matching red as a visual memory aid.",
+    width: 1254,
+    height: 1254,
+    wide: true
+  },
   "quantile-quartile": {
     src: "/images/quantile-quartile-bars.svg",
     alt: "A bar divided into 90% and 10%, with an arrow marking the 0.9 quantile at the boundary. Below it, a bar divided into four 25% sections, with an arrow marking the first quartile after the first section.",

@@ -15,6 +15,28 @@ export const generalConfusingWordPairs: ConfusingWordPair[] = [
     note: "A door is the movable panel that opens or closes an entrance. A doorway is the opening you pass through, whether or not a door is fitted. For example, you can remove a door from its hinges, but the doorway remains. Door can also refer to an entrance in everyday speech, so some uses overlap."
   },
   {
+    slug: "flutter-fluster",
+    words: ["flutter", "fluster"],
+    pronunciations: ["/ ˈflʌtər /", "/ ˈflʌstər /"],
+    questions: [
+      { sentence: "We watched the flag ____ in the breeze, its edges flicking back and forth.", answer: "flutter" },
+      { sentence: "My heart began to ____ with excitement when I heard my name called as the winner.", answer: "flutter" },
+      { sentence: "An unexpected question can ____ even a well-prepared speaker, making them lose their train of thought.", answer: "fluster" },
+      { sentence: "Getting three requests at once was enough to ____ the new receptionist, who grew so nervous that she transferred the call to the wrong person.", answer: "fluster" }
+    ],
+    note: {
+      paragraphs: [
+        "Flutter means to move in quick, light motions. It can also describe what you feel in your chest or stomach when you’re excited or nervous.",
+        "Fluster means to make someone so nervous or confused that they lose their composure. You’ll often hear get flustered."
+      ],
+      bullets: [
+        "The flag fluttered in the breeze.",
+        "My heart fluttered when she smiled at me.",
+        "I got flustered when the interviewer asked a question I hadn’t prepared for, and I lost my train of thought."
+      ]
+    }
+  },
+  {
     slug: "illusion-delusion",
     words: ["illusion", "delusion"],
     pronunciations: ["/ ɪˈluːʒən /", "/ dɪˈluːʒən /"],
@@ -25,6 +47,24 @@ export const generalConfusingWordPairs: ConfusingWordPair[] = [
       { sentence: "He clung to the ____ that he could never lose money gambling, even after his bank statements showed years of losses.", answer: "delusion" }
     ],
     note: "An illusion is a misleading appearance or impression, often involving what you see: a straight straw can look bent in water. A delusion is a false belief held despite evidence against it: someone may remain convinced that gambling guarantees a profit despite repeated losses. Illusion can also refer to a mistaken belief, so the words sometimes overlap; optical effects favor illusion, while a firmly held false conviction favors delusion."
+  },
+  {
+    slug: "pluck-plunk",
+    words: ["pluck", "plunk"],
+    pronunciations: ["/ plʌk /", "/ plʌŋk /"],
+    questions: [
+      { sentence: "She used tweezers to ____ a stray eyebrow hair, pulling it out by the root.", answer: "pluck" },
+      { sentence: "He reached up to ____ a ripe cherry from its stem on the tree.", answer: "pluck" },
+      { sentence: "Please do not ____ your heavy bag down on the table; set it down gently so it does not make a loud thud.", answer: "plunk" },
+      { sentence: "The child watched the coin ____ into the pond with a small splash after it slipped from her hand.", answer: "plunk" }
+    ],
+    note: {
+      paragraphs: [
+        "Pluck means to pull something off or out, often with a quick movement. You can pluck a hair with tweezers or pluck a cherry from a tree.",
+        "Plunk means to drop or put something down heavily or abruptly, often making a dull sound. You can plunk a bag down on a table, and a coin can plunk into water."
+      ],
+      bullets: []
+    }
   },
   {
     slug: "restrain-constrain",

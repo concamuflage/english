@@ -11,6 +11,13 @@ npm run dev
 
 Example local URL: `http://localhost:3000`
 
+`npm run dev` uses Webpack with file polling so source edits are picked up
+reliably in this workspace. The default Turbopack development server was observed
+serving stale pages after edits. For example, removing a question from
+`app/math/information-theory/exercises/two-coins/page.tsx` should update
+`http://localhost:3000/math/information-theory/exercises/two-coins`
+while the server keeps running.
+
 ## Blog posts
 
 `ArticleCard` renders reusable post previews and `BlogEntry` renders the shared

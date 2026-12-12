@@ -77,6 +77,12 @@ The entries `quantile / ˈkwɑn taɪl /` and `quartile / ˈkwɔr taɪl /` follow
 
 ## Commonly mispronounced words
 
+The entry for `carousel` includes the final-stress variant `/ ˌkɛrəˈsɛl /`
+(care-uh-SELL), following
+[Cambridge's American carousel pronunciation](https://dictionary.cambridge.org/pronunciation/english/carousel).
+Cambridge's `e` is written as `ɛ` to match the site's existing American IPA.
+The initial-stress reading remains available alongside it.
+
 The disclosure list in `app/english/general/commonly-mispronounced-words/page.tsx`
 includes US readings from Cambridge for
 [presumptuous](https://dictionary.cambridge.org/us/pronunciation/english/presumptuous),
