@@ -70,6 +70,7 @@ function highlightNoteCue(text: string, cue?: string) {
  * Wide diagrams, e.g. the quantile/quartile bars, use the available note width without cropping.
  * The quantile/quartile explanation renders paragraphs and bullet points above its diagram.
  * Acerbic/ascetic highlights matching letters in its word-and-memory-cue table.
+ * In a text note, paired double asterisks mark bold spelling cues even within words, e.g. “be**fore**”.
  */
 function PracticeNote({ note, noteImage, noteImages }: Pick<ConfusingWordPair, "note" | "noteImage" | "noteImages">) {
   if (!note && !noteImage && !noteImages?.length) {
@@ -79,7 +80,13 @@ function PracticeNote({ note, noteImage, noteImages }: Pick<ConfusingWordPair, "
   return (
     <details className="practice-note">
       <summary>Note</summary>
-      {typeof note === "string" && <p>{note}</p>}
+      {typeof note === "string" && (
+        <p>{note.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+          part.startsWith("**") && part.endsWith("**")
+            ? <strong key={index}>{part.slice(2, -2)}</strong>
+            : part
+        )}</p>
+      )}
       {note && typeof note !== "string" && "paragraphs" in note && (
         <>
           {note.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}

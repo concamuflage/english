@@ -3,7 +3,7 @@ import { QuestionCard } from "@/components/QuestionCard";
 
 export const metadata: Metadata = {
   title: "Uncommon meaning of common words | Bumblebee",
-  description: "Explore uncommon meanings of inform, constitution, duck, clinic, and resign through sentence-based meaning questions.",
+  description: "Explore uncommon meanings of inform, constitution, duck, clinic, resign, and founder through sentence-based meaning questions.",
   alternates: { canonical: "https://bumblebee.work/english/uncommon-meaning-of-common-words" }
 };
 
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
  * The duck question describes lowering the head and body to pass beneath a low beam.
  * The clinic question retains the supplied goalkeeper sentence and asks for the meaning of "put on a clinic".
  * The resign question uses "She finally resigned herself to living alone" to distinguish acceptance from leaving a job.
+ * The founder question uses a business closing for good to illustrate the verb's sense of complete failure.
  * Each QuestionCard manages its own selection without a section-specific wrapper.
  */
 export default function UncommonMeaningsPage() {
@@ -72,6 +73,17 @@ export default function UncommonMeaningsPage() {
           choices: ["reluctantly accepted", "gave up her job"],
           answer: "reluctantly accepted",
           explanation: <>To <strong>resign oneself to</strong> something means to accept an unwanted situation because one believes it cannot be changed. Here, she came to accept living alone, although it was not what she wanted. <a href="https://www.merriam-webster.com/dictionary/resign%20oneself">Dictionary reference</a>.</>
+        }]}
+      />
+      <QuestionCard
+        name="founder"
+        layout="single"
+        questions={[{
+          sentence: "Losing its only customer caused the business to founder. It closed its doors for good. Here, “founder” means ____.",
+          choicePrompt: "Choose the meaning of founder",
+          choices: ["fail or collapse completely", "establish a new company"],
+          answer: "fail or collapse completely",
+          explanation: <>Here, <strong>founder</strong> is a verb meaning <strong>fail or collapse completely</strong>. The business stopped operating after its only customer left.</>
         }]}
       />
     </main>
