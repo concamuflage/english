@@ -4,7 +4,7 @@ import { useId, useState, type ReactNode } from "react";
 
 export type CardQuestion = {
   sentence: string;
-  /** Optional choice instruction; e.g. "Choose the meaning of put on a clinic" for a meaning question. */
+  /** Optional choice instruction, e.g. "Choose the meaning of callow" on the misleading words page. */
   choicePrompt?: string;
   choices: readonly string[];
   answer: string;
@@ -29,7 +29,7 @@ type QuestionCardProps = {
  * Example: either listed answer in a pliant/pliable question receives green feedback.
  * Row layout retains numbered status icons; single layout reveals any supplied explanation after a choice.
  * Example: the inform exercise explains guide/influence only after selecting inform or announce.
- * Meaning questions can supply a choicePrompt, e.g. clinic asks for a phrase's meaning instead of a missing word.
+ * Meaning questions can supply a choicePrompt, e.g. "Choose the meaning of callow".
  */
 function Question({ question, selection, index, name, onSelect, layout }: {
   question: CardQuestion;

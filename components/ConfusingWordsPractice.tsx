@@ -60,6 +60,15 @@ function highlightNoteCue(text: string, cue?: string) {
   return <>{text.slice(0, start)}<strong className="practice-note-root">{cue}</strong>{text.slice(start + cue.length)}</>;
 }
 
+/** Renders marked spelling cues in note text, e.g. “dow**e**r” with a bold e. */
+function renderNoteText(text: string) {
+  return text.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
+    part.startsWith("**") && part.endsWith("**")
+      ? <strong key={index}>{part.slice(2, -2)}</strong>
+      : part
+  );
+}
+
 /**
  * Renders text, comparison tables, and image notes inside a collapsed-by-default disclosure.
  *
@@ -80,16 +89,10 @@ function PracticeNote({ note, noteImage, noteImages }: Pick<ConfusingWordPair, "
   return (
     <details className="practice-note">
       <summary>Note</summary>
-      {typeof note === "string" && (
-        <p>{note.split(/(\*\*[^*]+\*\*)/g).map((part, index) =>
-          part.startsWith("**") && part.endsWith("**")
-            ? <strong key={index}>{part.slice(2, -2)}</strong>
-            : part
-        )}</p>
-      )}
+      {typeof note === "string" && <p>{renderNoteText(note)}</p>}
       {note && typeof note !== "string" && "paragraphs" in note && (
         <>
-          {note.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          {note.paragraphs.map((paragraph) => <p key={paragraph}>{renderNoteText(paragraph)}</p>)}
           <ul>{note.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
         </>
       )}

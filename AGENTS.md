@@ -6,6 +6,7 @@
 # Practice Sentences
 
 - When writing practice sentences, always give enough context so the user knows which one to choose. 
+- On “Uncommon meaning of common words,” follow the fill-in-the-blank format of the inform, constitution, and duck cards. Replace the target word in a natural sentence with `____`, offer words that fit the blank grammatically, and explain the intended meaning in the feedback after selection. For example, “Losing its only customer caused the business to ____. Within a month, it closed its doors for good.” The choices are “flourish” and “founder.”
 
 # Mathematical Notation
 

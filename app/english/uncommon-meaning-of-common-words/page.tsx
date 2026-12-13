@@ -14,8 +14,8 @@ export const metadata: Metadata = {
  * A second question contrasts constitution (physical health and strength) with complexion (skin appearance).
  * Its post-answer explanation describes a strong or delicate constitution, without a separate Note.
  * The duck question describes lowering the head and body to pass beneath a low beam.
- * The clinic question retains the supplied goalkeeper sentence and asks for the meaning of "put on a clinic".
- * The resign question uses "She finally resigned herself to living alone" to distinguish acceptance from leaving a job.
+ * Saving every penalty gives the context for "put on a ____ in goalkeeping".
+ * The resign question pairs "herself to living alone" with reluctant acceptance after a roommate search.
  * The founder question uses a business closing for good to illustrate the verb's sense of complete failure.
  * Each QuestionCard manages its own selection without a section-specific wrapper.
  */
@@ -57,32 +57,29 @@ export default function UncommonMeaningsPage() {
         name="clinic"
         layout="single"
         questions={[{
-          sentence: "The goalkeeper put on a clinic in the championship game. Here, “put on a clinic” means ____.",
-          choicePrompt: "Choose the meaning of put on a clinic",
-          choices: ["held a training session", "delivered an exceptional performance"],
-          answer: "delivered an exceptional performance",
-          explanation: <>In this sports expression, <strong>clinic</strong> refers to a demonstration of exceptional skill. The goalkeeper performed so well that the game could serve as a lesson in goalkeeping. <a href="https://www.merriam-webster.com/dictionary/clinic">Dictionary reference</a>.</>
+          sentence: "The goalkeeper saved every penalty in the championship game. She put on a ____ in goalkeeping that young players could learn from.",
+          choices: ["rehearsal", "clinic"],
+          answer: "clinic",
+          explanation: <>In this sports expression, <strong>clinic</strong> refers to a demonstration of exceptional skill. The goalkeeper performed so well that the game could serve as a lesson in goalkeeping.</>
         }]}
       />
       <QuestionCard
         name="resign"
         layout="single"
         questions={[{
-          sentence: "She finally resigned herself to living alone. Here, “resigned herself to” means ____.",
-          choicePrompt: "Choose the meaning of resigned herself to",
-          choices: ["reluctantly accepted", "gave up her job"],
-          answer: "reluctantly accepted",
-          explanation: <>To <strong>resign oneself to</strong> something means to accept an unwanted situation because one believes it cannot be changed. Here, she came to accept living alone, although it was not what she wanted. <a href="https://www.merriam-webster.com/dictionary/resign%20oneself">Dictionary reference</a>.</>
+          sentence: "She still wanted a roommate, but after months without a reply she took down her ad and reluctantly ____ herself to living alone.",
+          choices: ["resigned", "dedicated"],
+          answer: "resigned",
+          explanation: <>To <strong>resign oneself to</strong> something means to accept an unwanted situation because one believes it cannot be changed. Here, she came to accept living alone, although it was not what she wanted.</>
         }]}
       />
       <QuestionCard
         name="founder"
         layout="single"
         questions={[{
-          sentence: "Losing its only customer caused the business to founder. It closed its doors for good. Here, “founder” means ____.",
-          choicePrompt: "Choose the meaning of founder",
-          choices: ["fail or collapse completely", "establish a new company"],
-          answer: "fail or collapse completely",
+          sentence: "Losing its only customer caused the business to ____. Within a month, it closed its doors for good.",
+          choices: ["flourish", "founder"],
+          answer: "founder",
           explanation: <>Here, <strong>founder</strong> is a verb meaning <strong>fail or collapse completely</strong>. The business stopped operating after its only customer left.</>
         }]}
       />

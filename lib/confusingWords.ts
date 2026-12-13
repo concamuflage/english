@@ -775,6 +775,16 @@ const confusingWordPairRows: (ConfusingWordPairRow | ConfusingWordGroupRow)[] = 
 ];
 
 const confusingWordPairNotes: Record<string, ConfusingWordNote> = {
+  "dower-dowry": {
+    paragraphs: [
+      "Dow**e**r is money or property that a widow receives from her deceased husband’s **e**state, traditionally as a legal right. An **e**state includes all the money, property, and other assets a person leaves behind when they die. Think of **e**state to remember the **e** in dow**e**r.",
+      "A dowr**y** is money or property a bride traditionally brings to a marriage. To remember the spelling, think “it’s for a grown-ass bo**y**,” so dowr**y** ends in **y**."
+    ],
+    bullets: []
+  },
+  "dilatory-desultory": "Think of **delay** when you see **dilatory**. Dilatory tactics are ways to delay something, like asking for another meeting to put off a vote.",
+  "decry-descry": "To de**s**cry something is to **s**ee it. Think of the **s** in “see” to remember the **s** in “descry.”",
+  "damper-hamper": "Picture a laundry **h**amper in your **h**ouse. Both words start with **h**. To put a damper on excitement, enjoyment, or enthusiasm is to dampen it, or make it less intense. For example, the rain put a damper on our picnic and dampened our enthusiasm for eating outside.",
   "forebear-forbear": "A **fore**bear is an ancestor. Think of the **fore** in “be**fore**” to remember the people in your family who came be**fore** you.",
   "flub-flob": "To spit, you use your mouth. Picture the **o** in fl**o**b as an open mouth.",
   "flout-flaunt": "Your **aunt** likes to fl**aunt** her new hat. To fl**out** a rule, imagine throwing the rule **out** like rubbish.",
