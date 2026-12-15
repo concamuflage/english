@@ -3,7 +3,7 @@ import { ContextDependentWordsPractice } from "@/components/ContextDependentWord
 
 export const metadata: Metadata = {
   title: "Words Whose Meaning Depends on Context | Bumblebee",
-  description: "Match examples of ingenuous and sloppy with meanings that fit their context.",
+  description: "Match examples of ingenuous, sloppy, rugged, and blithe with meanings that fit their context.",
   alternates: { canonical: "https://bumblebee.work/english/words-whose-meaning-depends-on-context" }
 };
 
@@ -12,6 +12,8 @@ export const metadata: Metadata = {
  * Example: the missed-meeting sentence pairs with "frank"; the salesman sentence pairs with "naive, overly trusting".
  * A word list selects the exercise: for example, ingenuous opens beside it on desktop and in a dialog on mobile.
  * User-supplied examples pair with their meanings; e.g. sloppy work means work done carelessly, with mistakes.
+ * Rugged examples distinguish terrain, facial features, equipment, and determination.
+ * Blithe contrasts a cheerful mood after an exam with a careless dismissal of safety warnings.
  */
 export default function ContextDependentMeaningsPage() {
   return (

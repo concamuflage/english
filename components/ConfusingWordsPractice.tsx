@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ConfusingWordPair } from "@/lib/confusingWords";
 import { QuestionCard } from "@/components/QuestionCard";
@@ -75,6 +76,7 @@ function renderNoteText(text: string) {
  * Example: a `coma-comma` note can explain that `coma` is a medical state and `comma` is punctuation.
  * Expanding the `apothegm-apothem` note reveals the supplied diagram without a caption.
  * The expletive/invective note displays a table, then its key distinction and examples.
+ * Its mnemonic highlights `expl` in both expletive and explosion using the text-note renderer.
  * The emboss/deboss note keeps the embossed photo on the left and debossed photo on the right.
  * Wide diagrams, e.g. the quantile/quartile bars, use the available note width without cropping.
  * The quantile/quartile explanation renders paragraphs and bullet points above its diagram.
@@ -114,6 +116,7 @@ function PracticeNote({ note, noteImage, noteImages }: Pick<ConfusingWordPair, "
           {note.heading && <p><strong>{note.heading}</strong></p>}
           {note.examples && note.examples.length > 0 && <ul>{note.examples.map((example) => <li key={example}>{example}</li>)}</ul>}
           {note.conclusion && <p>{note.conclusion}</p>}
+          {note.mnemonic && <p>{renderNoteText(note.mnemonic)}</p>}
         </>
       )}
       {noteImage && (
@@ -153,6 +156,7 @@ function PracticeNote({ note, noteImage, noteImages }: Pick<ConfusingWordPair, "
  * Mobile actions place Next in the bottom center and the close icon at the lower right.
  * Mobile search filters any word in a group; e.g. `ragged` finds jagged / rugged / ragged.
  * Questions may accept multiple choices, e.g. fathomless and unfathomable for ocean depths.
+ * Topic tags link to related content, e.g. palette/palate opens the homophones topic.
  * Word links update the URL without replacing the card UI; direct URLs override saved progress.
  * Example: `/english/confusing-words/factitious-facetious` starts with that group's content in HTML.
  * The merged list includes former General cards such as door/doorway and reuses saved selections from both sections.
@@ -426,6 +430,13 @@ export function ConfusingWordsPractice({ pairs, initialSlug, collection = ENGLIS
       }
       footer={
         <>
+          {selectedPair.tags && selectedPair.tags.length > 0 && (
+            <ul className="exercise-tags" aria-label="Topic tags">
+              {selectedPair.tags.map((tag) => (
+                <li key={tag}><Link href={`/english/topics/${encodeURIComponent(tag)}`}>{tag}</Link></li>
+              ))}
+            </ul>
+          )}
           <PracticeNote note={selectedPair.note} noteImage={selectedPair.noteImage} noteImages={selectedPair.noteImages} />
           {isMobile && (
             <div className="practice-card-actions">

@@ -54,5 +54,33 @@ export const contextDependentWords: readonly ContextDependentWord[] = [
       { id: "careless-work", text: "Work done carelessly, with mistakes." }
     ],
     reference: { label: "Collins Dictionary", href: "https://www.collinsdictionary.com/dictionary/english/sloppy" }
+  },
+  {
+    word: "rugged",
+    sentences: [
+      { sentence: "The hikers crossed rugged terrain, scrambling over rocks and climbing steep slopes.", meaningId: "terrain" },
+      { sentence: "The actor's rugged face, with its strong jaw and weathered features, suited the role of a mountain guide.", meaningId: "appearance" },
+      { sentence: "The surveyor chose a rugged tablet designed to survive drops onto rocks and exposure to rain.", meaningId: "equipment" },
+      { sentence: "Her rugged determination kept her working toward recovery through months of painful rehabilitation.", meaningId: "character" }
+    ],
+    meanings: [
+      { id: "equipment", text: "Strongly built to withstand rough use and harsh conditions." },
+      { id: "character", text: "Tough and determined when facing difficulties." },
+      { id: "terrain", text: "Uneven, rocky, and difficult to cross." },
+      { id: "appearance", text: "Having strong, rough, or weathered facial features." }
+    ],
+    reference: { label: "Collins Dictionary", href: "https://www.collinsdictionary.com/dictionary/english/rugged" }
+  },
+  {
+    word: "blithe",
+    sentences: [
+      { sentence: "With her final exam behind her, she was in a blithe mood, humming happily as she walked home without a worry.", meaningId: "cheerful" },
+      { sentence: "The manager's blithe dismissal of repeated safety warnings angered workers who feared someone would be seriously injured.", meaningId: "heedless" }
+    ],
+    meanings: [
+      { id: "heedless", text: "Carelessly unconcerned about something that deserves serious attention." },
+      { id: "cheerful", text: "Happy, carefree, and lighthearted." }
+    ],
+    reference: { label: "Collins Dictionary", href: "https://www.collinsdictionary.com/dictionary/english/blithe" }
   }
 ];

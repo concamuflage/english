@@ -25,6 +25,8 @@ export type ConfusingWordNote = string | {
   heading?: string;
   examples?: string[];
   conclusion?: string;
+  /** Optional spelling cue after a comparison, e.g. `**expl**etive` and `**expl**osion`. */
+  mnemonic?: string;
 };
 
 export type ConfusingWordPair = {
@@ -33,6 +35,8 @@ export type ConfusingWordPair = {
   /** IPA in word order; for example, solipsism is `/ ˈsɒl ɪpˌsɪz əm /`. */
   pronunciations: readonly string[];
   questions: ConfusingWordQuestions;
+  /** Clickable topic labels, e.g. palette/palate belongs to homophones. */
+  tags?: readonly string[];
   note?: ConfusingWordNote;
   /** Image-only note; e.g. the apothem card displays a labeled hexagon diagram. */
   noteImage?: { src: string; alt: string; width: number; height: number; wide?: boolean };
@@ -279,7 +283,7 @@ const confusingWordPairRows: (ConfusingWordPairRow | ConfusingWordGroupRow)[] = 
     "His ____ suggestion that they solve the budget crisis by printing money was an ill-timed joke during a serious meeting.",
     ["It seems probable that several of the mounds are ____, built by people rather than formed naturally.", "wordOne"],
     ["The merchants created a ____ demand by spreading rumors of a shortage.", "wordOne"],
-    ["True ____ patients are those who consciously feign physical or psychological symptoms to assume the role of a patient because they desire attention, sympathy, and caring.", "wordOne"],
+    ["____ patients are those who consciously feign physical or psychological symptoms to assume the role of a patient because they desire attention, sympathy, and caring.", "wordOne"],
     ['She was being ____ when she said, "Oh, great! Another three-hour meeting. Just what I needed."', "wordTwo"],
     ["Don't be ____. I'm asking you a serious question.", "wordTwo"]
   ],
@@ -774,7 +778,39 @@ const confusingWordPairRows: (ConfusingWordPairRow | ConfusingWordGroupRow)[] = 
   ["epigraph", "epitaph", "The essay begins with an ____, a short quotation from a poet that introduces its central idea.", "The tombstone bore a short ____ honoring the person buried beneath it."]
 ];
 
+const confusingWordPairTags: Readonly<Record<string, readonly string[]>> = {
+  "palette-palate": ["homophones"]
+};
+
 const confusingWordPairNotes: Record<string, ConfusingWordNote> = {
+  "quixotic-inquisitive": "**Qui**xotic comes from Don **Qui**xote (Don **Qui**jote in Spanish). He pursues noble ideals in unrealistic ways, so **qui**xotic means idealistic in an impractical or unrealistic way.",
+  "quash-squash": {
+    paragraphs: [
+      "**Quash** means to officially cancel or overturn a legal decision, order, or conviction. For example, the court quashed the conviction after new evidence proved the defendant’s innocence.",
+      "It can also mean to forcefully stop or suppress something. For example, the government sent troops to quash the rebellion."
+    ],
+    bullets: []
+  },
+  "pumpkin-bumpkin": "A **bumpkin** is an insulting term for someone from the countryside who is considered unsophisticated or socially awkward. For example, the snobbish guests called him a country bumpkin because he was unfamiliar with formal dinner etiquette.",
+  "pathos-ethos": {
+    paragraphs: [
+      "**Pathos** is the quality in a story, speech, or scene that makes people feel pity, sympathy, or sadness. For example, a film showing a child waiting for a parent who will never return has pathos. In persuasion, pathos means appealing to the audience’s emotions.",
+      "**Ethos** is the characteristic values, beliefs, and attitudes of a person, group, or institution. For example, a school’s ethos of kindness shapes how teachers and students treat one another.",
+      "In persuasion, **ethos** also means appealing to the speaker’s credibility or character. A doctor discussing her years of experience treating patients uses ethos to help the audience trust her advice."
+    ],
+    bullets: []
+  },
+  "momentous-momentary": "The suffix -ous means full of something. Momentous is full of significance.",
+  "inveigh-inveigle": {
+    paragraphs: [
+      "**Inveigh** means to speak or write angrily against something, as in “inveigh against unfair taxes.”",
+      "**Inveigle** means to persuade someone through flattery or deception, as in “inveigle someone into inviting you.”"
+    ],
+    bullets: []
+  },
+  "indolence-insolence": "Insolence is related to insult.",
+  "expound-propound": "**Exp**ound is related to **exp**lain.",
+  "esurient-prurient": "**E**surient is related to **e**ating, and **p**rurient is related to **p**orn.",
   "dower-dowry": {
     paragraphs: [
       "Dow**e**r is money or property that a widow receives from her deceased husband’s **e**state, traditionally as a legal right. An **e**state includes all the money, property, and other assets a person leaves behind when they die. Think of **e**state to remember the **e** in dow**e**r.",
@@ -832,9 +868,17 @@ const confusingWordPairNotes: Record<string, ConfusingWordNote> = {
       'Expletive: "Damn!" or "Fuck!"',
       'Invective: "You\'re an incompetent, dishonest fool who has ruined everything!"'
     ],
-    conclusion: "An invective can contain expletives, but it doesn't have to."
+    conclusion: "An invective can contain expletives, but it doesn't have to.",
+    mnemonic: "An **expl**etive is as short as the sound of an **expl**osion."
   },
   "factious-factitious": "Faction → Factious → Fighting between factions.",
+  "factitious-facetious": {
+    paragraphs: [
+      "For **fact**itious, imagine a **fact**ory manufacturing fake flowers.",
+      "For **face**tious, imagine someone making **face**s when you talk about something serious."
+    ],
+    bullets: []
+  },
   "statue-statute":
     "A bill is a proposed law; a statute is an enacted law. Example: A river-protection bill becomes a statute when enacted.",
   "doughty-dowdy": "In doughty, the t is pronounced /t/, not /d/. Say DOW-tee, not DOW-dee.",
@@ -920,6 +964,7 @@ function slugifyWord(word: string): string {
  * Every word has its own IPA line, e.g. `coma / ˈkoʊmə /` and `comma / ˈkɑmə /`.
  * The `apothegm-apothem` card includes an image-only note showing an apothem.
  * The `emboss-deboss` note shows labeled photographs in left-to-right comparison order.
+ * Palette/palate carries the homophones topic tag.
  */
 function buildConfusingWordPairs(rows: (ConfusingWordPairRow | ConfusingWordGroupRow)[]): ConfusingWordPair[] {
   const slugCounts = new Map<string, number>();
@@ -953,6 +998,7 @@ function buildConfusingWordPairs(rows: (ConfusingWordPairRow | ConfusingWordGrou
       words,
       // Exact spelling preserves stress distinctions such as August versus august.
       pronunciations: words.map((word) => wordPronunciations[word]),
+      tags: confusingWordPairTags[slug],
       note: confusingWordPairNotes[slug],
       noteImage: confusingWordPairNoteImages[slug],
       noteImages: confusingWordPairNoteGalleries[slug],

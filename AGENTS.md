@@ -1,4 +1,9 @@
 
+# Verification Links
+
+- After each change, include a clickable link to the affected page in the final response so the user can directly verify the change. Use the site's actual URL and port. For example, an update to the expletive/invective pair should link directly to its `/english/confusing-words/expletive-invective` page.
+- For documentation-only changes, link directly to the updated file.
+
 # SEO 
 
 - Always follow the best onsite SEO optimization practices.
