@@ -7,10 +7,10 @@ import Link from "next/link";
 /**
  * Renders the compact bee-only branding and primary blog navigation.
  *
- * Example: `/global-expansion` displays 品牌出海 after Entrepreneurship; Contact is the rightmost link.
+ * Example: Blog opens `/blog`, combining Entrepreneurship, 品牌出海, and Life Experiences posts.
  * Wrapped links expand the header; e.g. a narrow viewport updates sticky offsets to its measured height.
  * Math links to `/math`, where Calculus contains interactive plots.
- * Life Experiences links to `/life-experiences`, including the author's Kindle sign-in story.
+ * The original categories remain available as clickable tags within Blog.
  */
 export function SiteHeader() {
   const headerRef = useRef<HTMLElement>(null);
@@ -49,9 +49,7 @@ export function SiteHeader() {
       <nav className="nav-links" aria-label="Primary navigation">
         <Link href="/english">English</Link>
         <Link href="/math">Math</Link>
-        <Link href="/entrepreneurship">Entrepreneurship</Link>
-        <Link href="/global-expansion" lang="zh-CN">品牌出海</Link>
-        <Link href="/life-experiences">Life Experiences</Link>
+        <Link href="/blog">Blog</Link>
         <Link href="/contact">Contact</Link>
       </nav>
     </header>

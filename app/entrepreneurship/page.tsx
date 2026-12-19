@@ -1,26 +1,13 @@
 import type { Metadata } from "next";
-import { ArticleCard } from "@/components/ArticleCard";
-import { articles } from "@/lib/content";
+import { BlogListing } from "@/components/BlogListing";
 
 export const metadata: Metadata = {
-  title: "Entrepreneurship | the bumblebee's"
+  title: "Entrepreneurship — Blog | Bumblebee",
+  description: "Stories and practical lessons tagged Entrepreneurship, including AI video creation and testing business ideas.",
+  alternates: { canonical: "https://bumblebee.work/entrepreneurship" }
 };
 
-/**
- * Lists Entrepreneurship posts using the site's reusable article preview component.
- *
- * Example: `/entrepreneurship` links to the Google Keyword Planner demand-validation post.
- * The section title uses compact typography above the article listing.
- */
+/** Filters the combined Blog by its original section tag, e.g. /entrepreneurship selects Entrepreneurship. */
 export default function EntrepreneurshipPage() {
-  return (
-    <main className="section-band empty-page">
-      <h1 className="section-page-title">Entrepreneurship</h1>
-      <div className="article-grid">
-        {articles.filter((article) => article.section === "Entrepreneurship").map((article) => (
-          <ArticleCard key={article.slug} article={article} />
-        ))}
-      </div>
-    </main>
-  );
+  return <BlogListing section="Entrepreneurship" />;
 }

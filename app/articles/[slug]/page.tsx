@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import type { ComponentType } from "react";
 import { BlogEntry } from "@/components/blog/BlogEntry";
+import { HailuoSeedancePost } from "@/components/blog/HailuoSeedancePost";
 import { BigCompanyHiringPost } from "@/components/blog/BigCompanyHiringPost";
 import { ChoosingDistributorPost } from "@/components/blog/ChoosingDistributorPost";
 import { DevelopingDistributorsPost } from "@/components/blog/DevelopingDistributorsPost";
@@ -20,6 +21,7 @@ type ArticlePageProps = {
 
 // Register each authored body once; the same component can also be rendered in another section.
 const articleBodies: Partial<Record<string, ComponentType>> = {
+  "hailuo-ai-vs-seedance-reels": HailuoSeedancePost,
   "kindle-mac-amazon-account-not-found": KindleAccountPost,
   "hiring-big-company-talent-for-small-businesses": BigCompanyHiringPost,
   "market-research-without-resources": MarketResearchPost,

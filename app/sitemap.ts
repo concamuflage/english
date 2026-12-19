@@ -10,7 +10,7 @@ export const dynamic = "force-static";
  * Generates the production sitemap during each static build.
  *
  * Example: adding an article with slug `new-study-note` adds
- * `https://bumblebee.work/articles/new-study-note` automatically; `/global-expansion` is listed explicitly.
+ * `https://bumblebee.work/articles/new-study-note` automatically; `/blog` and its original-section tag pages are listed explicitly.
  * Every merged word group is included once, e.g. `/english/confusing-words/factitious-facetious` and `/english/confusing-words/door-doorway`.
  * Topic pages live directly under English, e.g. `/english/commonly-mispronounced-words`.
  * Meaning practice includes `/english/uncommon-meaning-of-common-words`, starting with inform.
@@ -19,7 +19,7 @@ export const dynamic = "force-static";
  * Cancellation adds `/math/calculus/canceling-height-changes`, exported from test.py.
  * Calculus practice includes `/math/calculus/practices/second-step-error`, the handwritten formula question.
  * The Yes/No quiz lives at `/math/calculus/practices/tangent-plane-existence`.
- * Life Experiences includes `/life-experiences`; its Kindle article is picked up from `articles` below.
+ * Blog unifies the original sections; /life-experiences filters posts by their original tag.
  * The chain-rule quiz is included at `/math/calculus/practices/chain-rule`.
  * Video vocabulary starts with lurch at `/english/words-through-video`.
  * Information theory includes `/math/information-theory/exercises/two-coins`, the entropy exercise.
@@ -36,7 +36,7 @@ export const dynamic = "force-static";
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   // List canonical destinations only; legacy GRE/General URLs and / redirect to these pages.
-  const paths = ["/english", "/english/confusing-words", "/math", "/math/calculus", "/math/calculus/tangent-plane", "/math/calculus/canceling-height-changes", "/math/calculus/practices/second-step-error", "/math/calculus/practices/tangent-plane-existence", "/entrepreneurship", "/global-expansion", "/life-experiences", "/contact"];
+  const paths = ["/blog", "/english", "/english/confusing-words", "/math", "/math/calculus", "/math/calculus/tangent-plane", "/math/calculus/canceling-height-changes", "/math/calculus/practices/second-step-error", "/math/calculus/practices/tangent-plane-existence", "/entrepreneurship", "/global-expansion", "/life-experiences", "/contact"];
   return [
     ...Object.keys(informationTheoryTopics).map((topic) => ({
       url: `https://bumblebee.work${getInformationTheoryTopicPath(topic)}`

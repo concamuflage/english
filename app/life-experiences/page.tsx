@@ -1,23 +1,13 @@
 import type { Metadata } from "next";
-import { ArticleCard } from "@/components/ArticleCard";
-import { articles } from "@/lib/content";
+import { BlogListing } from "@/components/BlogListing";
 
 export const metadata: Metadata = {
-  title: "Life Experiences | Bumblebee",
-  description: "生活中的亲身经历、踩坑记录和解决办法，从 Mac 版 Kindle 的账户登录问题说起。",
+  title: "Life Experiences — Blog | Bumblebee",
+  description: "Personal stories tagged Life Experiences, including lessons from everyday problems and discoveries.",
   alternates: { canonical: "https://bumblebee.work/life-experiences" }
 };
 
-/** Lists personal-experience posts; e.g. `/life-experiences` links to the Mac Kindle sign-in story. */
+/** Filters the combined Blog by its original section tag, e.g. /life-experiences selects Life Experiences. */
 export default function LifeExperiencesPage() {
-  return (
-    <main className="section-band empty-page">
-      <h1 className="section-page-title">Life Experiences</h1>
-      <div className="article-grid">
-        {articles.filter((article) => article.section === "Life Experiences").map((article) => (
-          <ArticleCard key={article.slug} article={article} />
-        ))}
-      </div>
-    </main>
-  );
+  return <BlogListing section="Life Experiences" />;
 }

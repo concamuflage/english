@@ -17,7 +17,23 @@ export type GreResource = {
   example: string;
 };
 
+/** Original blog sections act as topic tags, e.g. 品牌出海 filters the shared Blog listing. */
+export const blogSections = [
+  { label: "Entrepreneurship", href: "/entrepreneurship" },
+  { label: "品牌出海", href: "/global-expansion" },
+  { label: "Life Experiences", href: "/life-experiences" }
+] as const;
+
 export const articles: Article[] = [
+  {
+    slug: "hailuo-ai-vs-seedance-reels",
+    title: "Hailuo AI vs. Seedance: Comparing Two Reels for My Business",
+    section: "Entrepreneurship",
+    excerpt: "My experience creating promotional videos for OutlierFit: about $1 for an 11-second Hailuo AI video and $15 for a 30-second Seedance video.",
+    date: "2026-12-19",
+    readingTime: "2 min read",
+    language: "en"
+  },
   {
     slug: "kindle-mac-amazon-account-not-found",
     title: "中国用户登录 Kindle 遇到“账户不存在”怎么办？",
